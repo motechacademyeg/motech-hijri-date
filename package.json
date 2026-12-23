@@ -1,0 +1,9 @@
+{
+  "name": "motech-hijri-date",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "محوّل تاريخ هجري/ميلادي: تحويل في الاتجاهين مع يوم الأسبوع — في المتصفح.",
+  "scripts": { "test": "node --test" },
+  "license": "MIT"
+}

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>محوّل تاريخ هجري وميلادي — تحويل فوري | مو تك</title>
+<meta name="description" content="حوّل التاريخ من هجري لميلادي وبالعكس فورًا، مع يوم الأسبوع وعرض تاريخ النهارده بالاتنين.">
+<style>
+  :root { --ink:#12171f; --muted:#5d6b7d; --line:#dfe5ec; --bg:#eef1f5; --card:#fff; --brand:#0f7a5f; --brand-soft:#e6f4ef; --warn:#8a5a00; --warn-bg:#fff6e5; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",system-ui,sans-serif; line-height:1.7; }
+  header.bar { display:flex; align-items:center; gap:12px; padding:16px 20px; max-width:940px; margin:0 auto; }
+  .mark { width:40px; height:40px; border-radius:12px; background:var(--brand); color:#fff; display:grid; place-items:center; font-weight:700; }
+  header h1 { font-size:19px; margin:0; }
+  header p { margin:0; font-size:12.5px; color:var(--muted); }
+  main { max-width:940px; margin:0 auto; padding:0 20px 40px; display:grid; gap:18px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px; }
+  .card h2 { font-size:15px; margin:0 0 10px; }
+  .tabs { display:flex; gap:8px; background:#eaeef3; padding:5px; border-radius:999px; margin-bottom:12px; }
+  .tab { flex:1; border:0; background:transparent; padding:10px 6px; border-radius:999px; font:inherit; font-size:13.5px; color:var(--muted); cursor:pointer; }
+  .tab[aria-selected="true"] { background:var(--brand); color:#fff; font-weight:600; }
+  label { display:block; font-size:12.5px; color:var(--muted); margin:10px 0 4px; }
+  input, select { width:100%; font:inherit; font-size:14px; padding:10px 12px; border:1px solid var(--line); border-radius:10px; background:#fbfcfd; color:var(--ink); }
+  .row3 { display:grid; gap:10px; grid-template-columns:repeat(3,minmax(0,1fr)); }
+  @media (max-width:560px) { .row3 { grid-template-columns:minmax(0,1fr); } }
+  .out { background:var(--brand-soft); border-radius:14px; padding:16px; margin-top:14px; }
+  .out .small { font-size:12.5px; color:#3d6a5c; }
+  .out .big { font-size:24px; font-weight:700; color:var(--brand); line-height:1.4; }
+  .out .sub { font-size:13px; color:#3d4a57; margin-top:4px; }
+  .note { background:var(--warn-bg); color:var(--warn); border-radius:10px; padding:10px 12px; font-size:12.5px; margin-top:14px; }
+  .error { color:#b42318; font-size:13px; margin:8px 0 0; }
+  .hint { font-size:12px; color:var(--muted); margin:8px 0 0; }
+  .today { display:grid; gap:6px; }
+  .today .line { display:flex; justify-content:space-between; gap:10px; font-size:13.5px; border-bottom:1px solid #eef2f6; padding-bottom:6px; }
+  .today .line span:first-child { color:var(--muted); font-size:12.5px; }
+  footer.site { max-width:940px; margin:0 auto; padding:0 20px 40px; font-size:12.5px; color:var(--muted); text-align:center; }
+  footer.site a { color:var(--muted); }
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="mark">م</div>
+  <div>
+    <h1>محوّل التاريخ الهجري</h1>
+    <p>هجري ↔ ميلادي في الاتجاهين، مع يوم الأسبوع وتاريخ النهارده.</p>
+  </div>
+</header>
+
+<main>
+  <div class="card">
+    <div class="tabs" id="tabs">
+      <button class="tab" data-mode="g2h" aria-selected="true">ميلادي ← هجري</button>
+      <button class="tab" data-mode="h2g" aria-selected="false">هجري ← ميلادي</button>
+    </div>
+
+    <section data-panel="g2h">
+      <div class="row3">
+        <div><label for="g-year">السنة</label><input type="number" id="g-year" value="2026" min="1900" max="2200"></div>
+        <div><label for="g-month">الشهر</label><select id="g-month"></select></div>
+        <div><label for="g-day">اليوم</label><input type="number" id="g-day" value="23" min="1" max="31"></div>
+      </div>
+    </section>
+
+    <section data-panel="h2g" hidden>
+      <div class="row3">
+        <div><label for="h-year">السنة الهجرية</label><input type="number" id="h-year" value="1448" min="1300" max="1600"></div>
+        <div><label for="h-month">الشهر</label><select id="h-month"></select></div>
+        <div><label for="h-day">اليوم</label><input type="number" id="h-day" value="13" min="1" max="30"></div>
+      </div>
+    </section>
+
+    <div class="out" id="out">
+      <div class="small" id="out-label">النتيجة</div>
+      <div class="big" id="out-main">—</div>
+      <div class="sub" id="out-sub">—</div>
+    </div>
+
+    <p class="error" id="error" hidden></p>
+
+    <div class="note">
+      الحساب بالخوارزمية الحسابية (التقويم الجدولي)، وممكن يفرق <strong>يوم واحد</strong> عن تقويم أم القرى الرسمي
+      أو عن رؤية الهلال في بلدك. للمواعيد الشرعية (رمضان، العيد، الحج) اعتمد على الجهة الرسمية في بلدك، مش على الأداة دي.
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>النهارده</h2>
+    <div class="today" id="today"></div>
+  </div>
+</main>
+
+<footer class="site">أداة مجانية من مو تك · <a href="https://github.com/motechacademyeg">GitHub</a></footer>
+
+<script type="module" src="./app.js"></script>
+</body>
+</html>
